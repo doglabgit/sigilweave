@@ -361,7 +361,19 @@
         if (!wsOriginal) {
           wsOriginal = initWaveSurfer(waveformOriginal);
         }
-        wsOriginal.loadDecodedBuffer(originalAudioBuffer);
+        // Debug: expose to window for QA inspection
+        if (window.__BROWSER_MODE__) {
+          window.wsOriginal = wsOriginal;
+        }
+        // Try loading using appropriate method based on WaveSurfer version
+        if (typeof wsOriginal.loadDecodedBuffer === 'function') {
+          wsOriginal.loadDecodedBuffer(originalAudioBuffer);
+        } else if (typeof wsOriginal.load === 'function') {
+          // Fallback: attempt to load with AudioBuffer (v7 may support this)
+          wsOriginal.load(originalAudioBuffer);
+        } else {
+          throw new Error('WaveSurfer instance does not have a known load method');
+        }
 
         // Prepare modulated viewer
         if (!wsModified) {
@@ -443,7 +455,13 @@
             progressColor: '#047857'
           });
         }
-        wsModified.loadDecodedBuffer(modulatedBuffer);
+        if (typeof wsModified.loadDecodedBuffer === 'function') {
+          wsModified.loadDecodedBuffer(modulatedBuffer);
+        } else if (typeof wsModified.load === 'function') {
+          wsModified.load(modulatedBuffer);
+        } else {
+          throw new Error('WaveSurfer instance does not have a known load method');
+        }
 
         setStatus('Sigil baked! You can now export the audio.', 'success');
         exportBtn.disabled = false;
