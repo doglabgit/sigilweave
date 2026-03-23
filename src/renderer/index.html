@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <title>SigilWeave — Embed Sigils into Audio</title>
+  <link rel="icon" href="data:,">
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -365,15 +366,11 @@
         if (window.__BROWSER_MODE__) {
           window.wsOriginal = wsOriginal;
         }
-        // Try loading using appropriate method based on WaveSurfer version
-        if (typeof wsOriginal.loadDecodedBuffer === 'function') {
-          wsOriginal.loadDecodedBuffer(originalAudioBuffer);
-        } else if (typeof wsOriginal.load === 'function') {
-          // Fallback: attempt to load with AudioBuffer (v7 may support this)
-          wsOriginal.load(originalAudioBuffer);
-        } else {
-          throw new Error('WaveSurfer instance does not have a known load method');
-        }
+        // Load audio into WaveSurfer using blob URL (compatible with v7)
+        const wavData = downloadWAV(originalSamples, sampleRate);
+        const blob = new Blob([wavData], { type: 'audio/wav' });
+        const url = URL.createObjectURL(blob);
+        wsOriginal.load(url);
 
         // Prepare modulated viewer
         if (!wsModified) {
@@ -455,13 +452,11 @@
             progressColor: '#047857'
           });
         }
-        if (typeof wsModified.loadDecodedBuffer === 'function') {
-          wsModified.loadDecodedBuffer(modulatedBuffer);
-        } else if (typeof wsModified.load === 'function') {
-          wsModified.load(modulatedBuffer);
-        } else {
-          throw new Error('WaveSurfer instance does not have a known load method');
-        }
+        // Load modulated audio into WaveSurfer using blob URL (compatible with v7)
+        const modulatedWav = downloadWAV(modifiedSamples, sampleRate);
+        const modulatedBlob = new Blob([modulatedWav], { type: 'audio/wav' });
+        const modulatedUrl = URL.createObjectURL(modulatedBlob);
+        wsModified.load(modulatedUrl);
 
         setStatus('Sigil baked! You can now export the audio.', 'success');
         exportBtn.disabled = false;
