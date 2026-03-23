@@ -1,0 +1,75 @@
+=== PARAMETER SWEEP ===
+
+Testing 3 phrases × 5 k-values × 3 resolutions
+Total combinations: 45
+
+
+--- Testing phrase: "BIHKO" ---
+  k=0.1, grid=500 → corr=0.6545, var=0.0001 [CLIPPED]
+  k=0.1, grid=1000 → corr=0.1411, var=0.0004 [CLIPPED]
+  k=0.1, grid=2000 → corr=0.0706, var=0.0005 [CLIPPED]
+  k=0.3, grid=500 → corr=0.9246, var=0.0002 [CLIPPED]
+  k=0.3, grid=1000 → corr=0.4308, var=0.0003 [CLIPPED]
+  k=0.3, grid=2000 → corr=0.2754, var=0.0004 [CLIPPED]
+  k=0.5, grid=500 → corr=0.9700, var=0.0003 [CLIPPED]
+  k=0.5, grid=1000 → corr=0.6305, var=0.0003 [CLIPPED]
+  k=0.5, grid=2000 → corr=0.4486, var=0.0004 [CLIPPED]
+  k=0.7, grid=500 → corr=0.9842, var=0.0004 [CLIPPED]
+  k=0.7, grid=1000 → corr=0.7538, var=0.0003 [CLIPPED]
+  k=0.7, grid=2000 → corr=0.5829, var=0.0003 [CLIPPED]
+  k=0.9, grid=500 → corr=0.9903, var=0.0006 [CLIPPED]
+  k=0.9, grid=1000 → corr=0.8289, var=0.0004 [CLIPPED]
+  k=0.9, grid=2000 → corr=0.6820, var=0.0003 [CLIPPED]
+
+--- Testing phrase: "MONEY" ---
+  k=0.1, grid=500 → corr=0.4444, var=0.0000 [CLIPPED]
+  k=0.1, grid=1000 → corr=0.0818, var=0.0003 [CLIPPED]
+  k=0.1, grid=2000 → corr=0.0661, var=0.0005 [CLIPPED]
+  k=0.3, grid=500 → corr=0.8118, var=0.0001 [CLIPPED]
+  k=0.3, grid=1000 → corr=0.2649, var=0.0003 [CLIPPED]
+  k=0.3, grid=2000 → corr=0.2161, var=0.0004 [CLIPPED]
+  k=0.5, grid=500 → corr=0.9159, var=0.0001 [CLIPPED]
+  k=0.5, grid=1000 → corr=0.4232, var=0.0002 [CLIPPED]
+  k=0.5, grid=2000 → corr=0.3522, var=0.0003 [CLIPPED]
+  k=0.7, grid=500 → corr=0.9537, var=0.0002 [CLIPPED]
+  k=0.7, grid=1000 → corr=0.5504, var=0.0002 [CLIPPED]
+  k=0.7, grid=2000 → corr=0.4690, var=0.0003 [CLIPPED]
+  k=0.9, grid=500 → corr=0.9709, var=0.0002 [CLIPPED]
+  k=0.9, grid=1000 → corr=0.6481, var=0.0002 [CLIPPED]
+  k=0.9, grid=2000 → corr=0.5655, var=0.0003 [CLIPPED]
+
+--- Testing phrase: "LOVE" ---
+  k=0.1, grid=500 → corr=0.4447, var=0.0000 [CLIPPED]
+  k=0.1, grid=1000 → corr=0.0818, var=0.0003 [CLIPPED]
+  k=0.1, grid=2000 → corr=0.0661, var=0.0005 [CLIPPED]
+  k=0.3, grid=500 → corr=0.8121, var=0.0001 [CLIPPED]
+  k=0.3, grid=1000 → corr=0.2650, var=0.0003 [CLIPPED]
+  k=0.3, grid=2000 → corr=0.2162, var=0.0004 [CLIPPED]
+  k=0.5, grid=500 → corr=0.9161, var=0.0001 [CLIPPED]
+  k=0.5, grid=1000 → corr=0.4234, var=0.0002 [CLIPPED]
+  k=0.5, grid=2000 → corr=0.3523, var=0.0003 [CLIPPED]
+  k=0.7, grid=500 → corr=0.9538, var=0.0002 [CLIPPED]
+  k=0.7, grid=1000 → corr=0.5507, var=0.0002 [CLIPPED]
+  k=0.7, grid=2000 → corr=0.4692, var=0.0003 [CLIPPED]
+  k=0.9, grid=500 → corr=0.9710, var=0.0002 [CLIPPED]
+  k=0.9, grid=1000 → corr=0.6484, var=0.0002 [CLIPPED]
+  k=0.9, grid=2000 → corr=0.5656, var=0.0003 [CLIPPED]
+
+=== SUMMARY ===
+/Users/ddlagos/Desktop/sigilweave/src/research/parameter-sweep.js:304
+  r.k.padEnd(6),
+      ^
+
+TypeError: r.k.padEnd is not a function
+    at /Users/ddlagos/Desktop/sigilweave/src/research/parameter-sweep.js:304:7
+    at Array.map (<anonymous>)
+    at Object.<anonymous> (/Users/ddlagos/Desktop/sigilweave/src/research/parameter-sweep.js:302:28)
+    at Module._compile (node:internal/modules/cjs/loader:1705:14)
+    at Module._extensions..js (node:internal/modules/cjs/loader:1838:10)
+    at Module.load (node:internal/modules/cjs/loader:1441:32)
+    at Module._load (node:internal/modules/cjs/loader:1263:12)
+    at TracingChannel.traceSync (node:diagnostics_channel:328:14)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:237:24)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+
+Node.js v22.22.1

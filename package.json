@@ -1,0 +1,26 @@
+{
+  "name": "sigilweave",
+  "version": "0.1.0",
+  "description": "Embed sigils into audio files — chaos magick made accessible",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron-forge start",
+    "package": "electron-forge package",
+    "make": "electron-forge make",
+    "test:sigil": "node src/research/sigil-generator.cjs",
+    "test:audio": "node src/research/audio-modulation.cjs",
+    "dev": "npm run test:sigil && npm run test:audio"
+  },
+  "dependencies": {
+    "wavesurfer.js": "^7.8.1"
+  },
+  "devDependencies": {
+    "@electron-forge/cli": "^7.5.0",
+    "canvas": "^3.2.1",
+    "electron": "^28.2.0"
+  },
+  "author": "",
+  "license": "MIT",
+  "keywords": [],
+  "type": "module"
+}

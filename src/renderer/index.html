@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SigilWeave — Embed Sigils into Audio</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      margin: 20px;
+      background: #f5f5f5;
+    }
+    .container {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 20px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    .controls {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .viewer {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    h1 {
+      grid-column: 1 / -1;
+      margin: 0 0 20px 0;
+      font-size: 1.8rem;
+      color: #333;
+    }
+    h3 {
+      margin-top: 0;
+      margin-bottom: 15px;
+      color: #444;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 8px;
+    }
+    .section {
+      margin-bottom: 20px;
+    }
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 500;
+      color: #555;
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-size: 14px;
+      box-sizing: border-box;
+    }
+    input[type="range"] {
+      width: 100%;
+      margin: 8px 0;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 8px;
+      background: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      transition: background 0.2s;
+    }
+    button:hover {
+      background: #1d4ed8;
+    }
+    button:disabled {
+      background: #9ca3af;
+      cursor: not-allowed;
+    }
+    button.secondary {
+      background: #6b7280;
+    }
+    button.secondary:hover {
+      background: #4b5563;
+    }
+    canvas {
+      width: 100%;
+      height: 250px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      background: #fafafa;
+      margin-bottom: 15px;
+    }
+    #sigilContainer {
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      background: #fafafa;
+      min-height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+    }
+    #sigilContainer svg {
+      max-width: 200px;
+      max-height: 200px;
+    }
+    .status {
+      padding: 10px;
+      border-radius: 4px;
+      margin-top: 10px;
+      font-size: 13px;
+      display: none;
+    }
+    .status.error {
+      background: #fee2e2;
+      color: #b91c1c;
+      display: block;
+    }
+    .status.success {
+      background: #dcfce7;
+      color: #166534;
+      display: block;
+    }
+    .status.info {
+      background: #dbeafe;
+      color: #1e40af;
+      display: block;
+    }
+    .file-info {
+      font-size: 12px;
+      color: #666;
+      margin-top: 5px;
+      word-break: break-all;
+    }
+    .range-value {
+      font-weight: bold;
+      color: #2563eb;
+    }
+  </style>
+</head>
+<body>
+  <h1>SigilWeave</h1>
+
+  <div class="container">
+    <div class="controls">
+      <h3>Input</h3>
+
+      <div class="section">
+        <label>Audio File</label>
+        <button id="loadFileBtn">📁 Load Audio File</button>
+        <div id="fileInfo" class="file-info" style="display: none;"></div>
+      </div>
+
+      <div class="section">
+        <label>Intention Phrase</label>
+        <input type="text" id="phraseInput" placeholder="e.g., MONEY FLOWS TO ME" maxlength="50">
+      </div>
+
+      <div class="section">
+        <button id="generateSigilBtn">🔮 Generate Sigil</button>
+        <div id="sigilArea" style="margin-top: 10px;"></div>
+      </div>
+
+      <h3>Modulation</h3>
+
+      <div class="section">
+        <label>Strength: <span id="strengthValue" class="range-value">0.7</span></label>
+        <input type="range" id="modStrength" min="0" max="1" step="0.05" value="0.7">
+        <small style="color: #888;">Higher = stronger sigil embedding</small>
+      </div>
+
+      <div class="section">
+        <button id="bakeBtn" class="secondary" disabled>🔥 Bake Sigil into Audio</button>
+        <button id="exportBtn" class="secondary" disabled>💾 Export WAV</button>
+      </div>
+
+      <div id="status" class="status"></div>
+    </div>
+
+    <div class="viewer">
+      <h3>Visualization</h3>
+
+      <div class="section">
+        <label>Original Waveform</label>
+        <canvas id="waveformOriginal"></canvas>
+      </div>
+
+      <div class="section">
+        <label>With Sigil Envelope (modulated)</label>
+        <canvas id="waveformModulated"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- Load WaveSurfer from CDN -->
+  <script src="https://unpkg.com/wavesurfer.js@7"></script>
+
+  <!-- Load our modules -->
+  <script type="module">
+    // Import our modules (they use `export` syntax)
+    import { generateSigil, toSVG } from '../sigil-generator.js';
+    import { embedSigil } from '../audio-modulator.js';
+    import { downloadWAV } from '../wav-writer.js';
+
+    // Globals
+    let audioContext = null;
+    let originalAudioBuffer = null;
+    let originalSamples = null;
+    let modifiedSamples = null;
+    let sampleRate = 44100;
+
+    // WaveSurfer instances
+    let wsOriginal = null;
+    let wsModified = null;
+
+    // DOM elements
+    const loadFileBtn = document.getElementById('loadFileBtn');
+    const fileInfo = document.getElementById('fileInfo');
+    const phraseInput = document.getElementById('phraseInput');
+    const generateSigilBtn = document.getElementById('generateSigilBtn');
+    const sigilArea = document.getElementById('sigilArea');
+    const modStrength = document.getElementById('modStrength');
+    const strengthValue = document.getElementById('strengthValue');
+    const bakeBtn = document.getElementById('bakeBtn');
+    const exportBtn = document.getElementById('exportBtn');
+    const statusDiv = document.getElementById('status');
+    const waveformOriginal = document.getElementById('waveformOriginal');
+    const waveformModulated = document.getElementById('waveformModulated');
+
+    // Constants
+    const GRID_WIDTH = 500; // Optimal from research
+    const DEFAULT_K = 0.7;  // Optimal from research
+
+    // Helper: show status
+    function setStatus(message, type = 'info') {
+      statusDiv.textContent = message;
+      statusDiv.className = 'status ' + type;
+    }
+
+    function clearStatus() {
+      statusDiv.className = 'status';
+    }
+
+    // Strength slider display
+    modStrength.addEventListener('input', () => {
+      strengthValue.textContent = modStrength.value;
+    });
+
+    // Initialize WaveSurfer
+    function initWaveSurfer(canvas, options = {}) {
+      return WaveSurfer.create({
+        container: canvas,
+        waveColor: '#4A90E2',
+        progressColor: '#2E5C8A',
+        cursorColor: '#FF0000',
+        barWidth: 2,
+        barHeight: 1,
+        barGap: 0,
+        height: 250,
+        normalize: true,
+        interact: true,
+        ...options
+      });
+    }
+
+    // Load audio file via Electron dialog
+    loadFileBtn.addEventListener('click', async () => {
+      clearStatus();
+      try {
+        const result = await window.electronAPI.openFileDialog();
+        if (!result) {
+          setStatus('No file selected', 'info');
+          return;
+        }
+
+        setStatus('Loading audio...', 'info');
+
+        // Decode audio data (base64)
+        const base64 = result.data;
+        const binary = atob(base64);
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) {
+          bytes[i] = binary.charCodeAt(i);
+        }
+
+        audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        const arrayBuffer = bytes.buffer;
+        originalAudioBuffer = await audioContext.decodeAudioData(arrayBuffer);
+        originalSamples = originalAudioBuffer.getChannelData(0).slice(); // copy
+        sampleRate = originalAudioBuffer.sampleRate;
+
+        // Show file info
+        fileInfo.textContent = `${result.name} (${originalAudioBuffer.duration.toFixed(1)}s, ${originalAudioBuffer.sampleRate} Hz, ${originalAudioBuffer.numberOfChannels} ch)`;
+        fileInfo.style.display = 'block';
+
+        // Initialize WaveSurfer if not already
+        if (!wsOriginal) {
+          wsOriginal = initWaveSurfer(waveformOriginal);
+        }
+        wsOriginal.loadDecodedBuffer(originalAudioBuffer);
+
+        // Prepare modulated viewer
+        if (!wsModified) {
+          wsModified = initWaveSurfer(waveformModulated, {
+            waveColor: '#10b981',
+            progressColor: '#047857'
+          });
+        }
+        wsModified.empty(); // Clear previous
+
+        // Enable bake button
+        bakeBtn.disabled = false;
+        setStatus('Audio loaded. Enter a phrase and generate a sigil.', 'success');
+      } catch (err) {
+        console.error('Load error:', err);
+        setStatus(`Failed to load audio: ${err.message}`, 'error');
+      }
+    });
+
+    // Generate sigil
+    generateSigilBtn.addEventListener('click', () => {
+      const phrase = phraseInput.value.trim();
+      if (!phrase) {
+        setStatus('Please enter an intention phrase', 'error');
+        return;
+      }
+
+      try {
+        const sigil = generateSigil(phrase);
+
+        // Render SVG
+        const svg = toSVG(sigil, 150, 150);
+        sigilArea.innerHTML = svg;
+
+        // Store for modulation
+        window.currentSigil = sigil;
+
+        setStatus(`Sigil generated for "${phrase}" (${sigil.uniqueLetters.length} unique letters)`, 'success');
+      } catch (err) {
+        console.error('Sigil generation error:', err);
+        setStatus(`Failed to generate sigil: ${err.message}`, 'error');
+      }
+    });
+
+    // Bake (modulate)
+    bakeBtn.addEventListener('click', async () => {
+      if (!originalSamples) {
+        setStatus('Load an audio file first', 'error');
+        return;
+      }
+      if (!window.currentSigil?.lines || window.currentSigil.lines.length === 0) {
+        setStatus('Generate a sigil first', 'error');
+        return;
+      }
+
+      const k = parseFloat(modStrength.value);
+      setStatus('Baking sigil...', 'info');
+
+      try {
+        // Clone samples to avoid modifying original
+        const samplesToModulate = new Float32Array(originalSamples);
+
+        // Apply embedding
+        embedSigil(samplesToModulate, window.currentSigil.lines, k, GRID_WIDTH);
+
+        modifiedSamples = samplesToModulate;
+
+        // Create audio buffer for WaveSurfer
+        if (!audioContext) {
+          audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        const modulatedBuffer = audioContext.createBuffer(1, modifiedSamples.length, sampleRate);
+        modulatedBuffer.copyToChannel(modifiedSamples, 0);
+
+        // Update WaveSurfer
+        if (!wsModified) {
+          wsModified = initWaveSurfer(waveformModulated, {
+            waveColor: '#10b981',
+            progressColor: '#047857'
+          });
+        }
+        wsModified.loadDecodedBuffer(modulatedBuffer);
+
+        setStatus('Sigil baked! You can now export the audio.', 'success');
+        exportBtn.disabled = false;
+      } catch (err) {
+        console.error('Modulation error:', err);
+        setStatus(`Baking failed: ${err.message}`, 'error');
+      }
+    });
+
+    // Export WAV
+    exportBtn.addEventListener('click', async () => {
+      if (!modifiedSamples) {
+        setStatus('Nothing to export', 'error');
+        return;
+      }
+
+      try {
+        const wavData = downloadWAV(modifiedSamples, sampleRate);
+        const defaultName = `sigil-${window.currentSigil?.phrase.replace(/\s+/g, '-') || 'weaved'}.wav`;
+
+        const result = await window.electronAPI.saveFileDialog({ defaultName });
+        if (result.cancelled) {
+          setStatus('Export cancelled', 'info');
+          return;
+        }
+
+        // Pass Uint8Array directly (Electron transfers as Buffer)
+        const writeResult = await window.electronAPI.writeFile({
+          path: result.filePath,
+          data: wavData
+        });
+
+        if (writeResult.success) {
+          setStatus(`Exported to ${result.filePath}`, 'success');
+        } else {
+          throw new Error(writeResult.error);
+        }
+      } catch (err) {
+        console.error('Export error:', err);
+        setStatus(`Export failed: ${err.message}`, 'error');
+      }
+    });
+
+    // Pre-fill with example phrase
+    phraseInput.value = 'MONEY';
+    setStatus('Load an audio file to begin', 'info');
+  </script>
+</body>
+</html>
