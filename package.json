@@ -7,6 +7,7 @@
     "start": "electron-forge start",
     "package": "electron-forge package",
     "make": "electron-forge make",
+    "serve": "node server.js",
     "test:sigil": "node src/research/sigil-generator.cjs",
     "test:audio": "node src/research/audio-modulation.cjs",
     "dev": "npm run test:sigil && npm run test:audio"
