@@ -1,0 +1,121 @@
+=== PARAMETER SWEEP ===
+
+Testing 3 phrases × 5 k-values × 3 resolutions
+Total combinations: 45
+
+
+--- Testing phrase: "BIHKO" ---
+  k=0.1, grid=500 → corr=0.6545, var=0.0001 [CLIPPED]
+  k=0.1, grid=1000 → corr=0.1411, var=0.0004 [CLIPPED]
+  k=0.1, grid=2000 → corr=0.0706, var=0.0005 [CLIPPED]
+  k=0.3, grid=500 → corr=0.9246, var=0.0002 [CLIPPED]
+  k=0.3, grid=1000 → corr=0.4308, var=0.0003 [CLIPPED]
+  k=0.3, grid=2000 → corr=0.2754, var=0.0004 [CLIPPED]
+  k=0.5, grid=500 → corr=0.9700, var=0.0003 [CLIPPED]
+  k=0.5, grid=1000 → corr=0.6305, var=0.0003 [CLIPPED]
+  k=0.5, grid=2000 → corr=0.4486, var=0.0004 [CLIPPED]
+  k=0.7, grid=500 → corr=0.9842, var=0.0004 [CLIPPED]
+  k=0.7, grid=1000 → corr=0.7538, var=0.0003 [CLIPPED]
+  k=0.7, grid=2000 → corr=0.5829, var=0.0003 [CLIPPED]
+  k=0.9, grid=500 → corr=0.9903, var=0.0006 [CLIPPED]
+  k=0.9, grid=1000 → corr=0.8289, var=0.0004 [CLIPPED]
+  k=0.9, grid=2000 → corr=0.6820, var=0.0003 [CLIPPED]
+
+--- Testing phrase: "MONEY" ---
+  k=0.1, grid=500 → corr=0.4444, var=0.0000 [CLIPPED]
+  k=0.1, grid=1000 → corr=0.0818, var=0.0003 [CLIPPED]
+  k=0.1, grid=2000 → corr=0.0661, var=0.0005 [CLIPPED]
+  k=0.3, grid=500 → corr=0.8118, var=0.0001 [CLIPPED]
+  k=0.3, grid=1000 → corr=0.2649, var=0.0003 [CLIPPED]
+  k=0.3, grid=2000 → corr=0.2161, var=0.0004 [CLIPPED]
+  k=0.5, grid=500 → corr=0.9159, var=0.0001 [CLIPPED]
+  k=0.5, grid=1000 → corr=0.4232, var=0.0002 [CLIPPED]
+  k=0.5, grid=2000 → corr=0.3522, var=0.0003 [CLIPPED]
+  k=0.7, grid=500 → corr=0.9537, var=0.0002 [CLIPPED]
+  k=0.7, grid=1000 → corr=0.5504, var=0.0002 [CLIPPED]
+  k=0.7, grid=2000 → corr=0.4690, var=0.0003 [CLIPPED]
+  k=0.9, grid=500 → corr=0.9709, var=0.0002 [CLIPPED]
+  k=0.9, grid=1000 → corr=0.6481, var=0.0002 [CLIPPED]
+  k=0.9, grid=2000 → corr=0.5655, var=0.0003 [CLIPPED]
+
+--- Testing phrase: "LOVE" ---
+  k=0.1, grid=500 → corr=0.4447, var=0.0000 [CLIPPED]
+  k=0.1, grid=1000 → corr=0.0818, var=0.0003 [CLIPPED]
+  k=0.1, grid=2000 → corr=0.0661, var=0.0005 [CLIPPED]
+  k=0.3, grid=500 → corr=0.8121, var=0.0001 [CLIPPED]
+  k=0.3, grid=1000 → corr=0.2650, var=0.0003 [CLIPPED]
+  k=0.3, grid=2000 → corr=0.2162, var=0.0004 [CLIPPED]
+  k=0.5, grid=500 → corr=0.9161, var=0.0001 [CLIPPED]
+  k=0.5, grid=1000 → corr=0.4234, var=0.0002 [CLIPPED]
+  k=0.5, grid=2000 → corr=0.3523, var=0.0003 [CLIPPED]
+  k=0.7, grid=500 → corr=0.9538, var=0.0002 [CLIPPED]
+  k=0.7, grid=1000 → corr=0.5507, var=0.0002 [CLIPPED]
+  k=0.7, grid=2000 → corr=0.4692, var=0.0003 [CLIPPED]
+  k=0.9, grid=500 → corr=0.9710, var=0.0002 [CLIPPED]
+  k=0.9, grid=1000 → corr=0.6484, var=0.0002 [CLIPPED]
+  k=0.9, grid=2000 → corr=0.5656, var=0.0003 [CLIPPED]
+
+=== SUMMARY ===
+
+BIHKO    | 0.1    | 500      |   0.6545 |     0.0001 | YES |   1.1000
+BIHKO    | 0.1    | 1000     |   0.1411 |     0.0004 | YES |   1.1000
+BIHKO    | 0.1    | 2000     |   0.0706 |     0.0005 | YES |   1.1000
+BIHKO    | 0.3    | 500      |   0.9246 |     0.0002 | YES |   1.3000
+BIHKO    | 0.3    | 1000     |   0.4308 |     0.0003 | YES |   1.3000
+BIHKO    | 0.3    | 2000     |   0.2754 |     0.0004 | YES |   1.3000
+BIHKO    | 0.5    | 500      |   0.9700 |     0.0003 | YES |   1.5000
+BIHKO    | 0.5    | 1000     |   0.6305 |     0.0003 | YES |   1.5000
+BIHKO    | 0.5    | 2000     |   0.4486 |     0.0004 | YES |   1.5000
+BIHKO    | 0.7    | 500      |   0.9842 |     0.0004 | YES |   1.7000
+BIHKO    | 0.7    | 1000     |   0.7538 |     0.0003 | YES |   1.7000
+BIHKO    | 0.7    | 2000     |   0.5829 |     0.0003 | YES |   1.7000
+BIHKO    | 0.9    | 500      |   0.9903 |     0.0006 | YES |   1.9000
+BIHKO    | 0.9    | 1000     |   0.8289 |     0.0004 | YES |   1.9000
+BIHKO    | 0.9    | 2000     |   0.6820 |     0.0003 | YES |   1.9000
+MONEY    | 0.1    | 500      |   0.4444 |     0.0000 | YES |   1.1000
+MONEY    | 0.1    | 1000     |   0.0818 |     0.0003 | YES |   1.1000
+MONEY    | 0.1    | 2000     |   0.0661 |     0.0005 | YES |   1.1000
+MONEY    | 0.3    | 500      |   0.8118 |     0.0001 | YES |   1.3000
+MONEY    | 0.3    | 1000     |   0.2649 |     0.0003 | YES |   1.3000
+MONEY    | 0.3    | 2000     |   0.2161 |     0.0004 | YES |   1.3000
+MONEY    | 0.5    | 500      |   0.9159 |     0.0001 | YES |   1.5000
+MONEY    | 0.5    | 1000     |   0.4232 |     0.0002 | YES |   1.5000
+MONEY    | 0.5    | 2000     |   0.3522 |     0.0003 | YES |   1.5000
+MONEY    | 0.7    | 500      |   0.9537 |     0.0002 | YES |   1.7000
+MONEY    | 0.7    | 1000     |   0.5504 |     0.0002 | YES |   1.7000
+MONEY    | 0.7    | 2000     |   0.4690 |     0.0003 | YES |   1.7000
+MONEY    | 0.9    | 500      |   0.9709 |     0.0002 | YES |   1.9000
+MONEY    | 0.9    | 1000     |   0.6481 |     0.0002 | YES |   1.9000
+MONEY    | 0.9    | 2000     |   0.5655 |     0.0003 | YES |   1.9000
+LOVE     | 0.1    | 500      |   0.4447 |     0.0000 | YES |   1.1000
+LOVE     | 0.1    | 1000     |   0.0818 |     0.0003 | YES |   1.1000
+LOVE     | 0.1    | 2000     |   0.0661 |     0.0005 | YES |   1.1000
+LOVE     | 0.3    | 500      |   0.8121 |     0.0001 | YES |   1.3000
+LOVE     | 0.3    | 1000     |   0.2650 |     0.0003 | YES |   1.3000
+LOVE     | 0.3    | 2000     |   0.2162 |     0.0004 | YES |   1.3000
+LOVE     | 0.5    | 500      |   0.9161 |     0.0001 | YES |   1.5000
+LOVE     | 0.5    | 1000     |   0.4234 |     0.0002 | YES |   1.5000
+LOVE     | 0.5    | 2000     |   0.3523 |     0.0003 | YES |   1.5000
+LOVE     | 0.7    | 500      |   0.9538 |     0.0002 | YES |   1.7000
+LOVE     | 0.7    | 1000     |   0.5507 |     0.0002 | YES |   1.7000
+LOVE     | 0.7    | 2000     |   0.4692 |     0.0003 | YES |   1.7000
+LOVE     | 0.9    | 500      |   0.9710 |     0.0002 | YES |   1.9000
+LOVE     | 0.9    | 1000     |   0.6484 |     0.0002 | YES |   1.9000
+LOVE     | 0.9    | 2000     |   0.5656 |     0.0003 | YES |   1.9000
+
+Columns: phrase | k | grid | corr | var | clipped | maxamp
+
+TOP 5 BY CORRELATION:
+1. BIHKO k=0.9 grid=500 → corr=0.9903 var=0.0006
+2. BIHKO k=0.7 grid=500 → corr=0.9842 var=0.0004
+3. LOVE k=0.9 grid=500 → corr=0.9710 var=0.0002
+4. MONEY k=0.9 grid=500 → corr=0.9709 var=0.0002
+5. BIHKO k=0.5 grid=500 → corr=0.9700 var=0.0003
+
+RECOMMENDATIONS:
+- Use k=0.9 (modulation strength)
+- Use grid resolution 500x500
+- Expected correlation: 0.9903
+- Envelope variance: 0.0006
+
+=== DONE ===
