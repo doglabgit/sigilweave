@@ -204,6 +204,7 @@
   <!-- Browser mock for Electron API (only runs if electronAPI is not present) -->
   <script>
     if (typeof window !== 'undefined' && !window.electronAPI) {
+      window.__BROWSER_MODE__ = true;
       window.electronAPI = {
         openFileDialog: async () => {
           let input = document.getElementById('browser-file-input');
@@ -238,7 +239,7 @@
               });
             };
             input.addEventListener('change', handler);
-            input.click();
+            // input.click() removed for automated testing (will use upload command)
           });
         },
         saveFileDialog: async ({ defaultName }) => {
@@ -489,34 +490,7 @@
     // Pre-fill with example phrase
     phraseInput.value = 'MONEY';
 
-    // Auto-load demo audio when running in a browser (no Electron)
-    if (!window.electronAPI && !originalAudioBuffer) {
-      try {
-        const response = await fetch('/test-music-sine.wav');
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        const arrayBuffer = await response.arrayBuffer();
-        audioContext = new (window.AudioContext || window.webkitAudioContext)();
-        originalAudioBuffer = await audioContext.decodeAudioData(arrayBuffer);
-        originalSamples = originalAudioBuffer.getChannelData(0).slice();
-        sampleRate = originalAudioBuffer.sampleRate;
-
-        // Update WaveSurfer
-        if (!wsOriginal) {
-          wsOriginal = initWaveSurfer(waveformOriginal);
-        }
-        wsOriginal.loadDecodedBuffer(originalAudioBuffer);
-
-        fileInfo.textContent = `test-music-sine.wav (${originalAudioBuffer.duration.toFixed(1)}s, ${originalAudioBuffer.sampleRate} Hz, ${originalAudioBuffer.numberOfChannels} ch)`;
-        fileInfo.style.display = 'block';
-        bakeBtn.disabled = false;
-        setStatus('Demo audio loaded. Enter a phrase and generate a sigil.', 'success');
-      } catch (err) {
-        console.error('Failed to load demo audio:', err);
-        setStatus('Demo audio failed to load. You can still load your own file.', 'error');
-      }
-    } else {
-      setStatus('Load an audio file to begin', 'info');
-    }
+    setStatus('Load an audio file to begin', 'info');
   </script>
 </body>
 </html>
